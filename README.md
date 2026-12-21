@@ -1,10 +1,20 @@
 # Tokenizart Atelier Demo
 
+## Current Atelier reference
+
+[Español](https://tokenizart-biblioteca.tokenizart-info.workers.dev/atelier/manual/) · [English](https://tokenizart-biblioteca.tokenizart-info.workers.dev/en/atelier/manual/) · [Português (Brasil)](https://tokenizart-biblioteca.tokenizart-info.workers.dev/pt-br/atelier/manual/) · [Localized task index](https://tokenizart-biblioteca.tokenizart-info.workers.dev/agent-guides/index.json) · [MCP server card](https://tokenizart-biblioteca.tokenizart-info.workers.dev/.well-known/mcp/server-card.json)
+
+Use the same task ID across languages. Follow the matching guide and PDF from its JSON record. The public service only explains. Account reads require their own permission and any transaction must be authorized in Atelier. A simulated result cannot establish an on-chain outcome. Keep the published record identifier and Token ID distinct. For a live feature, check product availability before recommending an action.
+
+This simulator retains its versioned practice fixtures. Follow the task index for current instructions. Keep practice and real account operations separate.
+
+
+
 Public, synthetic and multilingual simulator for learning Atelier without using a real account or executing Tokenizart actions.
 
 ## What it does
 
-- Exposes 12 approved Atelier flows and the verified native microsteps from Manual Atelier 2026.
+- Exposes 12 approved Atelier flows and the versioned practice steps from the earlier Atelier manual.
 - Supports Spanish, English and Portuguese.
 - Simulates account activation, Smart Wallet, artwork preload, Mint, Certify, NFC, transfer, privacy, vouchers and public traceability.
 - Shows controlled failure scenarios and recovery guidance.
@@ -17,7 +27,7 @@ Public, synthetic and multilingual simulator for learning Atelier without using 
 - Shows a deterministic local explanation on every step and requests an optional grounded Companion expansion without sending identity, owner context or free text from the Demo.
 - Uses the `Atelier first` layout: flow rail plus one framed practice surface, with screen, synthetic controls and current-step guidance in the same journey.
 - Applies the verified Tokenizart identity from `Aplicaciones_Marca_tokenizart.pdf`: Montserrat, the real fingerprint symbol, and restrained cyan, magenta and coral accents.
-- Uses native action icons from Manual Atelier 2026 and changes the practice controls with the current step instead of repeating one form throughout the flow.
+- Uses the simulator’s original action icons and changes the practice controls with the current step instead of repeating one form throughout the flow.
 - Applies that focused practice pattern to the complete 163-step visual contract, including navigation, public Gallery traceability and the six-action map, with at most one contextual decision cluster per step.
 - Uses one versioned `DemoArtwork` state as the source of truth across load, review, Mint, Certify, NFC, privacy, Gallery and transfer. Titles, authors, images and technical data cannot silently switch between flows.
 - Shares `tokenizart.preferred-language.v1` with Companion and Copilot so the Demo opens in the same Spanish, English or Portuguese preference.
