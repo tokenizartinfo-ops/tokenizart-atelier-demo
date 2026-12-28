@@ -501,13 +501,14 @@ export function safeRestore(raw: string | null): DemoContext | undefined {
 export function contextFromSearch(search: string, base: DemoContext = initialContext): DemoContext {
   const next = normalizeContext(base);
   const params = new URLSearchParams(search);
-  const requestedFlow = params.get("flow") ?? "";
+  const slug = params.get("flow") ?? "";
+  const requestedFlow = slug === "overview" ? "action_overview" : slug === "transfer" ? "transferencia" : slug;
   const requestedLanguage = params.get("lang") ?? "";
   const requestedStep = params.get("step") ?? "";
   const requestedScenario = params.get("scenario") ?? "";
   const requestedFixture = params.get("fixture") ?? "";
 
-  if (manualContract.flows[requestedFlow]) {
+  if (Object.prototype.hasOwnProperty.call(manualContract.flows, requestedFlow)) {
     next.flow = requestedFlow;
     next.stepIndex = 0;
     const stepIndex = manualContract.flows[requestedFlow].steps.findIndex((step) => step.step_id === requestedStep);

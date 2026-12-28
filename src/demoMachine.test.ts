@@ -3,6 +3,20 @@ import { describe, expect, it } from "vitest";
 import { contextFromSearch, demoMachine, initialContext, manualContract, safeRestore } from "./demoMachine";
 
 describe("Demo Atelier contracts", () => {
+  it("opens old and canonical task links in the same simulation without executing steps", () => {
+    for (const [alias, canonical] of [["overview", "action_overview"], ["transfer", "transferencia"]]) {
+      for (const lang of ["es", "en", "pt"]) {
+        const fromAlias = contextFromSearch("?lang=" + lang + "&flow=" + alias);
+        const native = contextFromSearch("?lang=" + lang + "&flow=" + canonical);
+        expect(fromAlias.flow).toBe(canonical);
+        expect(fromAlias).toEqual(native);
+        expect(fromAlias.stepIndex).toBe(0);
+        expect(fromAlias.world.events).toEqual(initialContext.world.events);
+      }
+    }
+    expect(contextFromSearch("?flow=unknown").flow).toBe(initialContext.flow);
+  });
+
   it("exposes all approved flows and excludes manual annotations", () => {
     expect(Object.keys(manualContract.flows)).toHaveLength(12);
     const slides = Object.values(manualContract.flows).flatMap((flow) => flow.source_slides);
